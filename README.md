@@ -1,7 +1,8 @@
 # BeSide packages
 
-The pacman repository for BeSide, for Arch and CachyOS on x86_64. It is filled
-automatically; nothing here is edited by hand.
+The pacman repository for BeSide, for Arch and CachyOS on x86_64, and Arch Linux
+ARM on aarch64. Its packages are built and published automatically from
+[beside-desktop](https://github.com/martindanko/beside-desktop).
 
 Trust the signing key once:
 
@@ -17,7 +18,12 @@ Add this to the end of `/etc/pacman.conf`:
 ```ini
 [beside]
 SigLevel = Required
-Server = https://github.com/martindanko/beside-packages/releases/download/x86_64
+Server = https://github.com/martindanko/beside-packages/releases/download/$arch
 ```
 
+`$arch` is filled in by pacman, so the same line works on both.
+
 Then run `sudo pacman -Syu beside-git`.
+
+On ARM with the Aurora packages, keep `networkmanager-aurora` and
+`upower-aurora` rather than installing `networkmanager` and `upower`.
